@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 
@@ -13,3 +14,6 @@ Route::get('/admin', [AdminController::class, 'index'])->middleware(['auth', 'ad
 Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
 Route::get('/teams/create', [TeamController::class, 'create'])->middleware('auth')->name('teams.create');
 Route::post('/teams', [TeamController::class, 'store'])->middleware('auth')->name('teams.store');
+
+Route::get('/teams/{team}/players/create', [PlayerController::class, 'create'])->middleware(['auth', 'can:addPlayer,team'])->name('teams.players.create');
+Route::post('/teams/{team}/players', [PlayerController::class, 'store'])->middleware(['auth', 'can:addPlayer,team'])->name('teams.players.store');

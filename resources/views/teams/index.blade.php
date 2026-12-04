@@ -11,7 +11,12 @@
 @else
     <ul>
         @foreach ($teams as $team)
-            <li>{{ $team->name }} (coach: {{ $team->coach->name }})</li>
+            <li>
+                {{ $team->name }} (coach: {{ $team->coach->name }})
+                @can('addPlayer', $team)
+                    <a href="{{ route('teams.players.create', $team) }}">Spelers toevoegen</a>
+                @endcan
+            </li>
         @endforeach
     </ul>
 @endif
