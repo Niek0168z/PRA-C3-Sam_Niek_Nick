@@ -14,8 +14,8 @@
             <li>
                 <strong>{{ $team->name }}</strong>
                 (coach: {{ $team->coach->name }})
-                &ndash; {{ $team->goals_scored ?? 0 }} doelpunten
-                {{ $team->name }} (coach: {{ $team->coach->name }})
+                – {{ $team->goals_scored ?? 0 }} doelpunten
+
 
                 <a href="{{ route('teams.players.show', $team) }}">Bekijk spelers</a>
 
