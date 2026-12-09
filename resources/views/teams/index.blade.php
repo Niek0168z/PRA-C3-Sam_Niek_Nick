@@ -15,6 +15,9 @@
                 <strong>{{ $team->name }}</strong>
                 (coach: {{ $team->coach->name }})
                 &ndash; {{ $team->goals_scored ?? 0 }} doelpunten
+                {{ $team->name }} (coach: {{ $team->coach->name }})
+
+                <a href="{{ route('teams.players.show', $team) }}">Bekijk spelers</a>
 
                 @can('addPlayer', $team)
                     <a href="{{ route('teams.players.create', $team) }}">Spelers toevoegen</a>

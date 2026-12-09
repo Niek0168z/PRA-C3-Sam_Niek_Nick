@@ -16,9 +16,15 @@ Route::get('/teams/create', [TeamController::class, 'create'])->middleware('auth
 Route::post('/teams', [TeamController::class, 'store'])->middleware('auth')->name('teams.store');
 Route::get('/teams/goals', [TeamController::class, 'goals'])->name('teams.goals');
 
+
 Route::get('/teams/{team}/players/create', [PlayerController::class, 'create'])
     ->middleware(['auth', 'can:addPlayer,team'])
     ->name('teams.players.create');
 Route::post('/teams/{team}/players', [PlayerController::class, 'store'])
     ->middleware(['auth', 'can:addPlayer,team'])
     ->name('teams.players.store');
+
+Route::get('/teams/{team}/players/create', [PlayerController::class, 'create'])->middleware(['auth', 'can:addPlayer,team'])->name('teams.players.create');
+Route::post('/teams/{team}/players', [PlayerController::class, 'store'])->middleware(['auth', 'can:addPlayer,team'])->name('teams.players.store');
+Route::get('/teams/{team}/players', [PlayerController::class, 'show'])->name('teams.players.show');
+
