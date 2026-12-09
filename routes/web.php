@@ -17,3 +17,4 @@ Route::post('/teams', [TeamController::class, 'store'])->middleware('auth')->nam
 
 Route::get('/teams/{team}/players/create', [PlayerController::class, 'create'])->middleware(['auth', 'can:addPlayer,team'])->name('teams.players.create');
 Route::post('/teams/{team}/players', [PlayerController::class, 'store'])->middleware(['auth', 'can:addPlayer,team'])->name('teams.players.store');
+Route::get('/teams/{team}/players', [PlayerController::class, 'show'])->name('teams.players.show');

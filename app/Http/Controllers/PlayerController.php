@@ -28,4 +28,11 @@ class PlayerController extends Controller
 
         return redirect()->route('teams.players.create', $team)->with('status', 'De speler is toegevoegd.');
     }
+
+    public function show(Team $team)
+    {
+        $players = $team->players;
+
+        return view('players.show', compact('team', 'players'));
+    }
 }
