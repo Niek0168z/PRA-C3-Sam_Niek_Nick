@@ -11,7 +11,7 @@
 @else
     <ul>
         @foreach ($teams as $team)
-            <li>{{ $team->name }} (coach: {{ $team->coach->name }})</li>
+            <li>{{ $team->name }} (coach: {{ $team->coach->name }}) - {{ $team->goals_scored ?? 0 }} doelpunten</li>
         @endforeach
     </ul>
 @endif

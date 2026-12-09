@@ -1,8 +1,10 @@
 <?php
 
+use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\TeamController;
-use Illuminate\Support\Facades\Route;
+
+
 
 Route::get('/', function () {
     return view('home');
@@ -13,3 +15,5 @@ Route::get('/admin', [AdminController::class, 'index'])->middleware(['auth', 'ad
 Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
 Route::get('/teams/create', [TeamController::class, 'create'])->middleware('auth')->name('teams.create');
 Route::post('/teams', [TeamController::class, 'store'])->middleware('auth')->name('teams.store');
+
+Route::get('/teams/goals', [TeamController::class, 'goals'])->name('teams.goals');

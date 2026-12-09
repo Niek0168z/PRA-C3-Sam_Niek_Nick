@@ -15,9 +15,21 @@ class TeamController extends Controller
      */
     public function index(): View
     {
-        $teams = Team::with('coach')->orderBy('name')->get();
+        $teams = Team::with('coach')->withGoalsScored()->orderBy('name')->get();
 
         return view('teams.index', ['teams' => $teams]);
+    }
+
+    /**
+     * Display the number of goals scored per team.
+     */
+    public function goals(): View
+    {
+        $teams = Team::withGoalsScored()
+            ->orderByDesc('goals_scored')
+            ->get();
+
+        return view('teams.goals', ['teams' => $teams]);
     }
 
     /**
