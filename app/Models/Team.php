@@ -46,4 +46,12 @@ class Team extends Model
     {
         $query->withSum('matchTeams as goals_scored', 'goals');
     }
+     /* Get the players of the team.
+     *
+     * @return HasMany<Player, $this>
+     */
+    public function players(): HasMany
+    {
+        return $this->hasMany(Player::class);
+    }
 }
