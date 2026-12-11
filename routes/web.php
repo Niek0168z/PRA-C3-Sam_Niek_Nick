@@ -7,9 +7,7 @@ use App\Http\Controllers\ScheduleController;
 use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('home');
-});
+Route::get('/', [TeamController::class, 'standings'])->name('home');
 
 Route::get('/admin', [AdminController::class, 'index'])->middleware(['auth', 'admin']);
 
