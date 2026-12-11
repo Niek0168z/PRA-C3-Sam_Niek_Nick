@@ -2,16 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CompetitionSetting;
 use Illuminate\Http\Request;
+use Illuminate\View\View;
 
 class AdminController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * Display the admin page with the current number of fields.
      */
-    public function index()
+    public function index(): View
     {
-        return view('admin.index');
+        return view('admin.index', ['fieldsCount' => CompetitionSetting::current()->fields_count]);
     }
 
     /**

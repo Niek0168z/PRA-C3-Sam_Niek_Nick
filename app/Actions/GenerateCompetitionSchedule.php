@@ -2,6 +2,7 @@
 
 namespace App\Actions;
 
+use App\Models\CompetitionSetting;
 use App\Models\GameMatch;
 use App\Models\MatchTeam;
 use App\Models\Team;
@@ -11,11 +12,6 @@ use Illuminate\Support\Facades\DB;
 class GenerateCompetitionSchedule
 {
     /**
-     * The number of fields when the administrator has not set one (US-07).
-     */
-    public const DEFAULT_FIELDS_COUNT = 30;
-
-    /**
      * Replace the schedule with a round robin in which every team plays every other team once.
      *
      * Round 1 starts at $startsAt and each next round is one week later. When a round has more
@@ -24,7 +20,7 @@ class GenerateCompetitionSchedule
     public function handle(CarbonImmutable $startsAt): void
     {
         $teamIds = Team::orderBy('id')->pluck('id')->all();
-        $fieldsCount = $this->fieldsCount();
+        $fieldsCount = CompetitionSetting::current()->fields_count;
 
         DB::transaction(function () use ($teamIds, $fieldsCount, $startsAt): void {
             MatchTeam::query()->delete();
@@ -84,15 +80,5 @@ class GenerateCompetitionSchedule
         }
 
         return $rounds;
-    }
-
-    /**
-     * Get the number of fields from the competition settings.
-     */
-    private function fieldsCount(): int
-    {
-        $fieldsCount = (int) DB::table('competition_settings')->value('fields_count');
-
-        return $fieldsCount > 0 ? $fieldsCount : self::DEFAULT_FIELDS_COUNT;
     }
 }

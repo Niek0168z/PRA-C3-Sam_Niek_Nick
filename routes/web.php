@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminController;
+use App\Http\Controllers\CompetitionSettingController;
 use App\Http\Controllers\MatchController;
 use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\ScheduleController;
@@ -9,7 +10,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [TeamController::class, 'standings'])->name('home');
 
-Route::get('/admin', [AdminController::class, 'index'])->middleware(['auth', 'admin']);
+Route::get('/admin', [AdminController::class, 'index'])->middleware(['auth', 'admin'])->name('admin.index');
+Route::put('/admin/competition-settings', [CompetitionSettingController::class, 'update'])->middleware(['auth', 'admin'])->name('competition-settings.update');
 
 Route::get('/teams', [TeamController::class, 'index'])->name('teams.index');
 Route::get('/teams/create', [TeamController::class, 'create'])->middleware('auth')->name('teams.create');

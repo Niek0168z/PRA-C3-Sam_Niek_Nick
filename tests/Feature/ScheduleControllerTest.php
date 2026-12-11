@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\CompetitionSetting;
 use App\Models\GameMatch;
 use App\Models\Team;
 use App\Models\User;
@@ -53,7 +54,7 @@ class ScheduleControllerTest extends TestCase
 
     public function test_plays_remaining_matches_one_hour_later_when_there_are_too_few_fields(): void
     {
-        DB::table('competition_settings')->insert(['fields_count' => 1]);
+        CompetitionSetting::factory()->create(['fields_count' => 1]);
         Team::factory(4)->create();
         $admin = User::factory()->admin()->create();
 

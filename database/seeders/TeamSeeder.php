@@ -11,9 +11,6 @@ class TeamSeeder extends Seeder
 {
     use WithoutModelEvents;
 
-    /**
-     * Seed four teams, each with its own coach and six players.
-     */
     public function run(): void
     {
         Team::factory(10)->has(Player::factory(10))->create();
