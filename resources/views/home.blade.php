@@ -1,60 +1,66 @@
-<x-layouts.base>
+<x-layouts.base title="Competitiestand">
+@php
+    $standingList = collect($standings)->values();
+    $myTeam = auth()->check() ? auth()->user()->team : null;
+    $myPosition = $myTeam ? $standingList->search(fn ($standing) => $standing['team']->id === $myTeam->id) : false;
+    $myStanding = $myPosition !== false ? $standingList[$myPosition] : null;
+    $topGoals = $standingList->sortByDesc('goals_for')->take(10)->values();
+@endphp
 
-<h1>Home</h1>
-<p><a href="{{ route('teams.index') }}">Teams</a></p>
-<p><a href="{{ route('matches.index') }}">Wedstrijdschema</a></p>
-@guest
-    <p>
-        <a href="{{ route('login') }}">Inloggen</a>
-        <a href="{{ route('register') }}">Registreren</a>
-    </p>
-@endguest
-@auth
-    <p>Welkom, {{ auth()->user()->name }}</p>
-    <p><a href="{{ route('teams.create') }}">Nieuw team</a></p>
-    <form action="{{ route('logout') }}" method="POST">
-        @csrf
-        <button type="submit">Uitloggen</button>
-    </form>
-@endauth
+<x-page-title title="Competitiestand" subtitle="Elk team speelt tegen elk ander team." />
 
-<h2>Ranglijst</h2>
+<div class="home-layout">
+    <aside class="home-sidebar">
+        <x-card>
+            <h2 class="small-heading">Mijn team</h2>
+            @auth
+                @if ($myTeam)
+                    <div class="team-summary">
+                        <x-logo size="medium" />
+                        <div class="team-summary-text">
+                            <p class="team-summary-name text-truncate">{{ $myTeam->name }}</p>
+                            @if ($myStanding)
+                                <p class="text-muted">Plek {{ $myPosition + 1 }} · {{ $myStanding['points'] }} punten</p>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="card-buttons">
+                        <x-button :href="route('teams.players.create', $myTeam)" variant="secondary" class="button-full-width">Spelers beheren</x-button>
+                    </div>
+                @else
+                    <p class="text-muted">Je hebt nog geen team.</p>
+                    <div class="card-buttons">
+                        <x-button :href="route('teams.create')" class="button-full-width">Team aanmaken</x-button>
+                    </div>
+                @endif
+            @else
+                <p class="text-muted">Log in om je team te zien of een team aan te maken.</p>
+                <div class="card-buttons">
+                    <x-button :href="route('login')" class="button-full-width">Inloggen</x-button>
+                </div>
+            @endauth
+        </x-card>
 
-<table>
-    <thead>
-        <tr>
-            <th>Positie</th>
-            <th>Team</th>
-            <th>Gespeeld</th>
-            <th>Gewonnen</th>
-            <th>Gelijk</th>
-            <th>Verloren</th>
-            <th>Voor</th>
-            <th>Tegen</th>
-            <th>Doelsaldo</th>
-            <th>Punten</th>
-        </tr>
-    </thead>
-    <tbody>
-        @forelse ($standings as $standing)
-            <tr>
-                <td>{{ $loop->iteration }}</td>
-                <td>{{ $standing['team']->name }}</td>
-                <td>{{ $standing['played'] }}</td>
-                <td>{{ $standing['won'] }}</td>
-                <td>{{ $standing['drawn'] }}</td>
-                <td>{{ $standing['lost'] }}</td>
-                <td>{{ $standing['goals_for'] }}</td>
-                <td>{{ $standing['goals_against'] }}</td>
-                <td>{{ $standing['goals_for'] - $standing['goals_against'] }}</td>
-                <td>{{ $standing['points'] }}</td>
-            </tr>
-        @empty
-            <tr>
-                <td colspan="10">Er zijn nog geen teams.</td>
-            </tr>
-        @endforelse
-    </tbody>
-</table>
+        <x-card>
+            <h2 class="small-heading">Top 10 doelpunten</h2>
+            <ol class="top-scorers-list">
+                @forelse ($topGoals as $standing)
+                    <li class="top-scorers-row">
+                        <span class="top-scorers-team">
+                            <span class="top-scorers-position">{{ $loop->iteration }}</span>
+                            <span class="text-truncate">{{ $standing['team']->name }}</span>
+                        </span>
+                        <span class="highlight-number">{{ $standing['goals_for'] }}</span>
+                    </li>
+                @empty
+                    <li class="text-muted">Nog geen teams.</li>
+                @endforelse
+            </ol>
+        </x-card>
+    </aside>
 
+    <x-card class="card-no-padding">
+        <x-standings-table :standings="$standingList" :highlight="$myTeam?->id" />
+    </x-card>
+</div>
 </x-layouts.base>

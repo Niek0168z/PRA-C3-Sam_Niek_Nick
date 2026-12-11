@@ -1,32 +1,37 @@
-<x-layouts.base>
-<div>
-    <h1>ADMIN</h1>
+<x-layouts.base title="Beheer">
+<x-page-title title="Beheer" subtitle="Alleen zichtbaar voor administrators." />
+
+<div class="admin-cards">
+    <x-errors />
+
+    <x-card>
+        <h2 class="card-title">Aantal velden</h2>
+        <p class="text-muted card-description">Maak het wedstrijdschema opnieuw om het nieuwe aantal velden te gebruiken.</p>
+        <form action="{{ route('competition-settings.update') }}" method="POST" class="form">
+            @csrf
+            @method('PUT')
+            <div class="form-field">
+                <label for="fields_count" class="form-label">Aantal velden</label>
+                <input type="number" name="fields_count" id="fields_count" min="1" max="1000" value="{{ old('fields_count', $fieldsCount) }}" class="form-input">
+            </div>
+            <div class="form-buttons">
+                <x-button>Opslaan</x-button>
+            </div>
+        </form>
+    </x-card>
+
+    <x-card>
+        <h2 class="card-title">Wedstrijdschema maken</h2>
+        <p class="text-muted card-description">
+            Elk team speelt één keer tegen elk ander team. Een bestaand schema wordt vervangen, zolang er nog geen uitslagen of gokken zijn.
+        </p>
+        <form action="{{ route('schedule.store') }}" method="POST" class="form">
+            @csrf
+            <x-field label="Start van ronde 1" name="starts_at" type="datetime-local" />
+            <div class="form-buttons">
+                <x-button>Wedstrijdschema maken</x-button>
+            </div>
+        </form>
+    </x-card>
 </div>
-@if (session('status'))
-    <p>{{ session('status') }}</p>
-@endif
-@if ($errors->any())
-<ul>
-    @foreach ($errors->all() as $error)
-        <li>{{ $error }}</li>
-    @endforeach
-</ul>
-@endif
-<h2>Aantal velden</h2>
-<p>Maak het wedstrijdschema opnieuw om het nieuwe aantal velden te gebruiken.</p>
-<form action="{{ route('competition-settings.update') }}" method="POST">
-    @csrf
-    @method('PUT')
-    <label for="fields_count">Aantal velden</label><br>
-    <input type="number" name="fields_count" id="fields_count" min="1" max="1000" value="{{ old('fields_count', $fieldsCount) }}"><br>
-    <button type="submit">Opslaan</button>
-</form>
-<h2>Wedstrijdschema maken</h2>
-<p>Elk team speelt één keer tegen elk ander team. Een bestaand schema wordt vervangen, zolang er nog geen uitslagen of gokken zijn.</p>
-<form action="{{ route('schedule.store') }}" method="POST">
-    @csrf
-    <label for="starts_at">Start van ronde 1</label><br>
-    <input type="datetime-local" name="starts_at" id="starts_at" value="{{ old('starts_at') }}"><br>
-    <button type="submit">Wedstrijdschema maken</button>
-</form>
 </x-layouts.base>

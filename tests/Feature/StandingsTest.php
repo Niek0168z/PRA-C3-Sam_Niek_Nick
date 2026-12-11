@@ -33,7 +33,7 @@ class StandingsTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk();
-        $response->assertSee('Ranglijst');
+        $response->assertSee('Competitiestand');
     }
 
     public function test_shows_teams_and_not_players(): void

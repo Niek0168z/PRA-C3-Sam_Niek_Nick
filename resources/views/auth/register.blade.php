@@ -1,22 +1,20 @@
-<x-layouts.base>
-<h1>Registreren</h1>
-<form action="{{ route('register') }}" method="POST">
-    @csrf
-        @if ($errors->any())
-        <ul>
-            @foreach ($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-        @endif
-    <label for="name">Naam</label><br>
-    <input type="text" name="name" id="name" value="{{ old('name') }}"><br>
-    <label for="email">E-mail</label><br>
-    <input type="email" name="email" id="email" value="{{ old('email') }}"><br>
-    <label for="password">Wachtwoord</label><br>
-    <input type="password" name="password" id="password"><br>
-    <label for="password_confirmation">Wachtwoord herhalen</label><br>
-    <input type="password" name="password_confirmation" id="password_confirmation"><br>
-    <button type="submit">Registreren</button>
-</form>
+<x-layouts.base title="Registreren">
+<div class="auth-page">
+    <div class="auth-tabs">
+        <a href="{{ route('login') }}" class="auth-tab">Inloggen</a>
+        <span class="auth-tab is-active">Registreren</span>
+    </div>
+    <x-card>
+        <h1 class="card-title">Account maken</h1>
+        <form action="{{ route('register') }}" method="POST" class="form">
+            @csrf
+            <x-errors />
+            <x-field label="Naam" name="name" autocomplete="name" />
+            <x-field label="E-mail" name="email" type="email" autocomplete="email" />
+            <x-field label="Wachtwoord" name="password" type="password" autocomplete="new-password" />
+            <x-field label="Wachtwoord herhalen" name="password_confirmation" type="password" autocomplete="new-password" />
+            <x-button class="button-full-width">Registreren</x-button>
+        </form>
+    </x-card>
+</div>
 </x-layouts.base>
