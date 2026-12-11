@@ -16,6 +16,6 @@ class TeamSeeder extends Seeder
      */
     public function run(): void
     {
-        Team::factory(4)->has(Player::factory(6))->create();
+        Team::factory(10)->has(Player::factory(10))->create();
     }
 }

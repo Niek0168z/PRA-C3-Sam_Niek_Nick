@@ -2,6 +2,7 @@
 
 <h1>Home</h1>
 <p><a href="{{ route('teams.index') }}">Teams</a></p>
+<p><a href="{{ route('matches.index') }}">Wedstrijdschema</a></p>
 @guest
     <p>
         <a href="{{ route('login') }}">Inloggen</a>
